@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="icon/home.jpg">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+    }
+
+    /* হেডার */
+    .header {
+      background-color: #5c537c;
+      color: rgb(241, 240, 240);
+      padding: 20px;
+      text-align: center;
+      background-image: url(Images/idb-logo.png);
+      background-repeat: no-repeat;
+      background-position: 5%;
+    }
+
+    .header h1 {
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    .header p {
+      margin: 5px 0;
+      font-size: 1rem;
+      padding: 5px;
+    }
+
+    /* নেভিগেশন বার */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #333;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .company {
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      font-variant: small-caps;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to right, #7a7470, #c098ab);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      letter-spacing: 1px;
+    }
+
+    .menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .menu li {
+      position: relative;
+      margin-left: 15px;
+    }
+
+    .menu li a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 8px;
+      display: block;
+    }
+
+    .menu li a:hover {
+      background-color: #555;
+    }
+
+    /* ড্রপডাউন */
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #444;
+      min-width: 160px;
+      top: 100%;
+      left: 0;
+      z-index: 1;
+      padding: 5px;
+    }
+
+    .dropdown-content li {
+      list-style: none;
+      margin: 8px 0;
+    }
+
+    .dropdown-content li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 5px;
+    }
+
+    .dropdown-content li a:hover {
+      background-color: #666;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* কনটেন্ট */
+    .content {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .content h2 {
+      color: #333;
+    }
+
+    /* সাইডবার + iframe */
+    .main-section {
+      display: flex;
+      min-height: 80vh;
+    }
+
+    .sidebar {
+      width: 20%;
+      background-color: #8db38e;
+      color: white;
+      padding: 10px;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar ul li a {
+      display: block;
+      padding: 8px 12px;
+      background-color: #444;
+      color: white;
+      border-radius: 4px;
+      text-decoration: none;
+      margin: 5px 0;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover {
+      background-color: #666;
+    }
+
+    .iframe-container {
+      width: 80%;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #ccc;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 992px) {
+      .main-section {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+      }
+
+      .iframe-container {
+        width: 100%;
+        height: 60vh;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .menu li {
+        margin: 5px 0;
+      }
+
+      .header h1 {
+        font-size: 1.5rem;
+      }
+
+      .header p {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- হেডার -->
+  <div class="header">
+    <h1><b>Enterprise Website design using HTML and CSS</b></h1>
+    <p>Name : Abdul Mazed</p>
+    <p>Student ID : 1291163</p>
+    <p>Batch ID: CS/PNTl-A/60/01</p>
+    <p>Instructor : Md Azman Ali</p>
+    <p>Submitted To : <b>Syed Zahidul Hassan</b></p>
+  </div>
+
+  <!-- নেভিগেশন বার -->
+  <div class="navbar">
+    <div class="company">Sample Project</div>
+    <ul class="menu">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="AboutMe.html">About Me</a></li>
+      <li><a href="ContactMe.html">Contact Me</a></li>
+      <li class="dropdown">
+        <a href="#">Projects ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="Project/1291163_SQL_Project.zip" download="">SQL</a></li>
+          <li><a href="Project/1291163_C#_Project.zip" download="">C#</a></li>
+          <li><a href="Project/HTML Project.zip" download="">HTML</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+
+  <!-- সাইডবার + iframe -->
+  <div class="main-section">
+    <div class="sidebar">
+      <h2>Chapters</h2>
+      <ul>
+        <li><a href="Chapter1.html" target="chapterFrame">Chapter 1</a></li>
+        <li><a href="Chapter2.html" target="chapterFrame">Chapter 2</a></li>
+        <li><a href="Chapter3.html" target="chapterFrame">Chapter 3</a></li>
+        <li><a href="Chapter4.html" target="chapterFrame">Chapter 4</a></li>
+        <li><a href="Chapter_5.html" target="chapterFrame">Chapter 5</a></li>
+        <li><a href="Chapter6.html" target="chapterFrame">Chapter 6</a></li>
+        <li><a href="Chapter7.html" target="chapterFrame">Chapter 7</a></li>
+        <li><a href="Chapter8.html" target="chapterFrame">Chapter 8</a></li>
+        <li><a href="Chapter11.html" target="chapterFrame">Chapter 11</a></li>
+        <li><a href="Chapter12.html" target="chapterFrame">Chapter 12</a></li>
+        <li><a href="Chapter13.html" target="chapterFrame">Chapter 13</a></li>
+        <li><a href="Chapter14.html" target="chapterFrame">Chapter 14</a></li>
+        <li><a href="Chapter15.html" target="chapterFrame">Chapter 15</a></li>
+        <li><a href="Chapter16.html" target="chapterFrame">Chapter 16</a></li>
+        <li><a href="Chapter17.html" target="chapterFrame">Chapter 17</a></li>
+        <li><a href="Chapter18.html" target="chapterFrame">Chapter 18</a></li>
+        <li><a href="Chapter19.html" target="chapterFrame">Chapter 19</a></li>
+        <li><a href="Chapter20.html" target="chapterFrame">Chapter 20</a></li>
+        <li><a href="Chapter21.html" target="chapterFrame">Chapter 21</a></li>
+        <li><a href="Chapter22.html" target="chapterFrame">Chapter 22</a></li>
+      </ul>
+    </div>
+
+    <div class="iframe-container">
+      <iframe name="chapterFrame" src="Chapter1.html"></iframe>
+    </div>
+  </div>
+
+  <!-- ফুটার -->
+  <footer style="background:#333;color:#fff;text-align:center;padding:10px;">
+    <p>&copy; Abdul Mazed. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>

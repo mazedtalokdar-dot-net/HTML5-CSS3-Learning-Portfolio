@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 7: HTML GRAPHICS</title>
+  <link rel="stylesheet" href="chapter1.css">
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 7: HTML GRAPHICS</h1>
+  </div>
+
+  <!-- 7.1 SVG GRAPHICS -->
+  <div class="topic">
+    <h2>7.1 SVG GRAPHICS</h2>
+    <p>SVG (<b>Scalable Vector Graphics</b> is used to draw a Graphics on a webpage)</p>
+  </div>
+
+  <!-- 7.1.1 Rectangle -->
+  <div class="topic">
+    <h2>7.1.1 SVG Rectangle</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="200" height="100"&gt;<br>
+        &nbsp;&nbsp;&lt;rect width="150" height="80" fill="skyblue" stroke="black" stroke-width="2"/&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="200" height="100">
+          <rect width="150" height="80" fill="skyblue" stroke="black" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.1.2 Circle -->
+  <div class="topic">
+    <h2>7.1.2 SVG Circle</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="120" height="120"&gt;<br>
+        &nbsp;&nbsp;&lt;circle cx="60" cy="60" r="40" fill="orange" stroke="black"/&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="120" height="120">
+          <circle cx="60" cy="60" r="40" fill="orange" stroke="black" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.1.3 Ellipse -->
+  <div class="topic">
+    <h2>7.1.3 SVG Ellipse</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="200" height="100"&gt;<br>
+        &nbsp;&nbsp;&lt;ellipse cx="100" cy="50" rx="80" ry="40" fill="lightgreen"/&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="200" height="100">
+          <ellipse cx="100" cy="50" rx="80" ry="40" fill="lightgreen" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.1.4 Line -->
+  <div class="topic">
+    <h2>7.1.4 SVG Line</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="200" height="100"&gt;<br>
+        &nbsp;&nbsp;&lt;line x1="10" y1="10" x2="190" y2="90" stroke="red" stroke-width="3"/&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="200" height="100">
+          <line x1="10" y1="10" x2="190" y2="90" stroke="red" stroke-width="3" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.1.5 Polyline -->
+  <div class="topic">
+    <h2>7.1.5 SVG Polyline</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="200" height="100"&gt;<br>
+        &nbsp;&nbsp;&lt;polyline points="0,40 40,20 80,40 120,20 160,40" fill="none" stroke="blue"/&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="200" height="100">
+          <polyline points="0,40 40,20 80,40 120,20 160,40" fill="none" stroke="blue" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.1.6 Polygon -->
+  <div class="topic">
+    <h2>7.1.6 SVG Polygon</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="200" height="100"&gt;<br>
+        &nbsp;&nbsp;&lt;polygon points="50,10 90,90 10,90" fill="purple"/&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="200" height="100">
+          <polygon points="50,10 90,90 10,90" fill="purple" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.1.7 Path -->
+  <div class="topic">
+    <h2>7.1.7 SVG Path</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="200" height="100"&gt;<br>
+        &nbsp;&nbsp;&lt;path d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" stroke="black" fill="transparent"/&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="200" height="100">
+          <path d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" stroke="black" fill="transparent" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.1.8 Text -->
+  <div class="topic">
+    <h2>7.1.8 SVG Text</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;svg width="200" height="60"&gt;<br>
+        &nbsp;&nbsp;&lt;text x="10" y="30" fill="blue" font-size="20"&gt;Hello SVG&lt;/text&gt;<br>
+        &lt;/svg&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <svg width="200" height="60">
+          <text x="10" y="30" fill="blue" font-size="20">Hello SVG</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7.2 CANVAS -->
+  <div class="topic">
+    <h2>7.2 CANVAS</h2>
+    <p>Graphics can be drawn with JavaScript using the Canvas API.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;canvas id="myCanvas" width="300" height="150" style="border:1px solid #000"&gt;&lt;/canvas&gt;<br>
+        &lt;script&gt;<br>
+        var c = document.getElementById("myCanvas");<br>
+        var ctx = c.getContext("2d");<br>
+        ctx.fillStyle = "lightblue";<br>
+        ctx.fillRect(20, 20, 100, 50);<br>
+        ctx.beginPath();<br>
+        ctx.arc(200, 75, 40, 0, 2*Math.PI);<br>
+        ctx.stroke();<br>
+        ctx.fillText("Canvas Text", 20, 120);<br>
+        &lt;/script&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <canvas id="myCanvas" width="300" height="150" style="border:1px solid #000"></canvas>
+        <script>
+          var c = document.getElementById("myCanvas");
+          var ctx = c.getContext("2d");
+          ctx.fillStyle = "lightblue";
+          ctx.fillRect(20, 20, 100, 50);
+          ctx.beginPath();
+          ctx.arc(200, 75, 40, 0, 2 * Math.PI);
+          ctx.stroke();
+          ctx.fillText("Canvas Text", 20, 120);
+        </script>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

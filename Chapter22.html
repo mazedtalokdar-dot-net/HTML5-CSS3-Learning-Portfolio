@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 22: RESPONSIVE CSS</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .demo {
+      border: 1px solid #ccc;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .grid div {
+      background: #90caf9;
+      padding: 20px;
+      text-align: center;
+    }
+
+    @media screen and (max-width:600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width:400px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 22: RESPONSIVE CSS</h1>
+  </div>
+
+  <!-- 22.1 RESPONSIVE WEB DESIGN -->
+  <div class="topic">
+    <h2>22.1 Responsive Web Design</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        Responsive design adapts layout to device size.<br>
+        Example: fluid grids, flexible images, media queries.
+      </code>
+      <h3>Output:</h3>
+      <div class="output demo">Resize the browser to see changes</div>
+    </div>
+  </div>
+
+  <!-- 22.2 RWD VIEWPORT -->
+  <div class="topic">
+    <h2>22.2 RWD Viewport</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output demo">Viewport meta ensures proper scaling on mobile</div>
+    </div>
+  </div>
+
+  <!-- 22.3 CSS MEDIA -->
+  <div class="topic">
+    <h2>22.3 CSS Media</h2>
+  </div>
+
+  <!-- 22.3.1 Media Types -->
+  <div class="topic">
+    <h2>22.3.1 Media Types</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        @media screen { body { background:#e3f2fd; } }<br>
+        @media print { body { background:white; } }
+      </code>
+      <h3>Output:</h3>
+      <div class="output demo">Different styles for screen vs print</div>
+    </div>
+  </div>
+
+  <!-- 22.3.2 Media Queries -->
+  <div class="topic">
+    <h2>22.3.2 Media Queries</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        @media (max-width:600px) { .demo { background:#ffccbc; } }<br>
+        @media (min-width:601px) { .demo { background:#c8e6c9; } }
+      </code>
+      <h3>Output:</h3>
+      <div class="output demo">Resize window to see background change</div>
+    </div>
+  </div>
+
+  <!-- 22.4 RWD GRID VIEW -->
+  <div class="topic">
+    <h2>22.4 RWD Grid View</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .grid { display:grid; grid-template-columns:repeat(4,1fr); }<br>
+        @media (max-width:600px) { .grid { grid-template-columns:repeat(2,1fr); } }<br>
+        @media (max-width:400px) { .grid { grid-template-columns:1fr; } }
+      </code>
+      <h3>Output:</h3>
+      <div class="output grid">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 22.5 MOBILE-FIRST VS DESKTOP-FIRST -->
+  <div class="topic">
+    <h2>22.5 Mobile-first vs Desktop-first</h2>
+    <p>Mobile-first: start with small screens, add styles for larger.<br>
+      Desktop-first: start with large screens, override for smaller.</p>
+  </div>
+
+  <!-- 22.5.1 Mobile-First -->
+  <div class="topic">
+    <h2>22.5.1 Mobile-First</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .mf-box { background:#ffccbc; }<br>
+        @media (min-width:600px) { .mf-box { background:#c8e6c9; } }
+      </code>
+      <h3>Output:</h3>
+      <div class="output mf-box demo">Mobile-first approach</div>
+    </div>
+  </div>
+
+  <!-- 22.5.2 Desktop-First -->
+  <div class="topic">
+    <h2>22.5.2 Desktop-First</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .df-box { background:#c8e6c9; }<br>
+        @media (max-width:600px) { .df-box { background:#ffccbc; } }
+      </code>
+      <h3>Output:</h3>
+      <div class="output df-box demo">Desktop-first approach</div>
+    </div>
+  </div>
+
+</body>
+
+</html>

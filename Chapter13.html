@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 13: CSS CASCADING</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .demo {
+      border: 1px solid #ccc;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .p1 {
+      color: black;
+    }
+
+    .p1 {
+      color: red;
+    }
+
+    .p1 {
+      color: blue;
+    }
+
+    /* last liclaretion for p1 class will work*/
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 13: CSS CASCADING</h1>
+  </div>
+
+  <!-- 13.1 RULE 1 -->
+  <div class="topic">
+    <h2>13.1 Rule 1: The Last Declaration Will Win</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p { color: red; }<br>
+        p { color: blue; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p class="p1">This text is blue (last rule wins)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13.2 RULE 2 -->
+  <div class="topic">
+    <h2>13.2 Rule 2: The More Specific Declaration Will Win</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p { color: green; }<br>
+        #special { color: orange; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p id="special" style="color:orange;">This text is orange (ID selector more specific)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13.3 RULE 3 -->
+  <div class="topic">
+    <h2>13.3 Rule 3: Inline Style is Preferred</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p { color: purple; }<br>
+        &lt;p style="color:red;"&gt;Inline style&lt;/p&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="color:red;">This text is red (inline overrides internal/external)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13.4 RULE 4 -->
+  <div class="topic">
+    <h2>13.4 Rule 4: “!important” Declaration is the Strongest</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p { color: blue !important; }<br>
+        p { color: green; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="color:blue !important;">This text is blue (!important wins)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13.5 INHERITANCE -->
+  <div class="topic">
+    <h2>13.5 Inheritance</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        div { color: brown; }<br>
+        &lt;div&gt;<br>
+        &nbsp;&nbsp;&lt;p&gt;This paragraph inherits color&lt;/p&gt;<br>
+        &lt;/div&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="color:brown;">
+        <div>
+          <p>This paragraph inherits brown color</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

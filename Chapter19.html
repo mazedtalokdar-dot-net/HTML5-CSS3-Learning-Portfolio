@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 19: CSS LAYOUT</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .demo {
+      border: 1px solid #ccc;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .pos-box {
+      width: 120px;
+      height: 60px;
+      background: #bbdefb;
+      margin: 10px;
+    }
+
+    .relative {
+      position: relative;
+      top: 10px;
+      left: 20px;
+      background: #c8e6c9;
+    }
+
+    .absolute {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #ffccbc;
+    }
+
+    .fixed {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: #ffe082;
+    }
+
+    .sticky {
+      position: sticky;
+      top: 0;
+      background: #f8bbd0;
+    }
+
+    .float-left {
+      float: left;
+      width: 100px;
+      height: 50px;
+      background: #80deea;
+    }
+
+    .float-right {
+      float: right;
+      width: 100px;
+      height: 50px;
+      background: #a5d6a7;
+    }
+
+    .z-box {
+      width: 100px;
+      height: 100px;
+      position: absolute;
+    }
+
+    .z1 {
+      background: red;
+      left: 30px;
+      top: 30px;
+      z-index: 1;
+    }
+
+    .z2 {
+      background: blue;
+      left: 60px;
+      top: 60px;
+      z-index: 2;
+    }
+
+    .flex-container {
+      display: flex;
+      border: 1px solid #999;
+      margin: 6px;
+    }
+
+    .flex-item {
+      background: #e1bee7;
+      margin: 4px;
+      padding: 10px;
+    }
+
+    .grid-container {
+      display: grid;
+      border: 1px solid #999;
+      margin: 6px;
+    }
+
+    .grid-item {
+      background: #c5cae9;
+      padding: 10px;
+    }
+
+    .center-pos {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ffab91;
+      padding: 10px;
+    }
+
+    .center-flex {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 150px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 19: CSS LAYOUT</h1>
+  </div>
+
+  <!-- 19.1 CSS POSITION -->
+  <div class="topic">
+    <h2>19.1 CSS Position</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .static { position: static; }<br>
+        .relative { position: relative; top:10px; left:20px; }<br>
+        .absolute { position: absolute; top:20px; left:20px; }<br>
+        .fixed { position: fixed; bottom:10px; right:10px; }<br>
+        .sticky { position: sticky; top:0; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="position:relative; height:150px;">
+        <div class="pos-box">Static</div>
+        <div class="pos-box relative">Relative</div>
+        <div class="pos-box absolute">Absolute</div>
+        <div class="pos-box fixed">Fixed</div>
+        <div class="pos-box sticky">Sticky</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19.2 CSS FLOAT -->
+  <div class="topic">
+    <h2>19.2 CSS Float</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .float-left { float:left; }<br>
+        .float-right { float:right; }<br>
+        .clear { clear:both; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="float-left">Left</div>
+        <div class="float-right">Right</div>
+        <div class="demo" style="clear:both;">Cleared below floats</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19.3 CSS Z-INDEX -->
+  <div class="topic">
+    <h2>19.3 CSS Z-Index</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .z1 { z-index:1; }<br>
+        .z2 { z-index:2; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="position:relative; height:150px;">
+        <div class="z-box z1">z-index 1</div>
+        <div class="z-box z2">z-index 2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19.4 CSS FLEXBOX -->
+  <div class="topic">
+    <h2>19.4 CSS Flexbox</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .flex-container { display:flex; gap:10px; flex-direction:row; justify-content:center; align-items:center; flex-wrap:wrap; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output flex-container">
+        <div class="flex-item" style="flex-basis:80px;">Item 1</div>
+        <div class="flex-item" style="order:2;">Item 2 (order 2)</div>
+        <div class="flex-item" style="flex-grow:1;">Item 3 (grow)</div>
+        <div class="flex-item" style="flex-shrink:2;">Item 4 (shrink)</div>
+        <div class="flex-item" style="align-self:flex-end;">Item 5 (align-self)</div>
+        <div class="flex-item" style="flex:1;">Item 6 (flex shorthand)</div>
+        <div class="flex-item" style="margin-left:auto;">Item 7 (auto margin)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19.5 CSS GRID -->
+  <div class="topic">
+    <h2>19.5 CSS Grid</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .grid-container { display:grid; grid-template-columns:100px 100px 100px; grid-template-rows:80px 80px; gap:10px; justify-items:center; align-items:center; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output grid-container">
+        <div class="grid-item" style="grid-column:1/3;">Item 1 (col span)</div>
+        <div class="grid-item">Item 2</div>
+        <div class="grid-item" style="grid-row:2;">Item 3 (row)</div>
+        <div class="grid-item" style="grid-area:2/2;">Item 4 (area)</div>
+        <div class="grid-item" style="justify-self:end;">Item 5 (justify-self)</div>
+        <div class="grid-item" style="align-self:end;">Item 6 (align-self)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 19.6 CSS ALIGNMENT -->
+  <div class="topic">
+    <h2>19.6 CSS Alignment</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .center-pos { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }<br>
+        .center-flex { display:flex; justify-content:center; align-items:center; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="position:relative; height:200px; border:1px solid #ccc;">
+        <div class="center-pos">Centered with position+transform</div>
+      </div>
+      <div class="output center-flex">
+        <div>Centered with flex</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

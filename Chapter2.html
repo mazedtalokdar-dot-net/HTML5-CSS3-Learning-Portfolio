@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 2: HTML ELEMENTS</title>
+  <link rel="stylesheet" href="chapter1.css">
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 2: HTML ELEMENTS</h1>
+  </div>
+
+  <!-- 2.1 Headings -->
+  <div class="topic">
+    <h2>2.1 HEADINGS</h2>
+    <p>HTML provides six levels of headings from h1 to h6.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;h1&gt;Main Heading&lt;/h1&gt;<br>
+        &lt;h2&gt;Sub Heading&lt;/h2&gt;<br>
+        &lt;h3&gt;Smaller Heading&lt;/h3&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <h1>Main Heading</h1>
+        <h2>Sub Heading</h2>
+        <h3>Smaller Heading</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 Paragraphs -->
+  <div class="topic">
+    <h2>2.2 PARAGRAPHS</h2>
+    <p>Paragraphs are defined using the &lt;p&gt; tag.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>&lt;p&gt;This is a paragraph of text.&lt;/p&gt;</code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p>This is a paragraph of text.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 Hyperlinks -->
+  <div class="topic">
+    <h2>2.3 HYPERLINKS</h2>
+    <p>Links are created using the &lt;a&gt; tag.</p>
+    <div class="example">
+      <h3>External Anchor:</h3>
+      <code>&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;</code>
+      <div class="output"><a href="https://example.com">Visit Example</a></div>
+
+      <h3>Internal Anchor:</h3>
+      <code>&lt;a href="#Home page"&gt;Go to Home 1&lt;/a&gt;</code>
+      <div class="output"><a href="home.html">Go to Home</a></div>
+
+      <h3>Download Link:</h3>
+      <code>&lt;a href="file/HTML.pdf" download&gt;Download PDF&lt;/a&gt;</code>
+      <div class="output"><a href="file/HTML.pdf" download>Download PDF</a></div>
+    </div>
+  </div>
+
+  <!-- 2.4 Images -->
+  <div class="topic">
+    <h2>2.4 IMAGES</h2>
+    <p>Images are added using the &lt;img&gt; tag.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>&lt;img src="images/nafa.png" alt="Nafakhum"&gt;</code>
+      <h3>Output:</h3>
+      <div class="output">
+        <img src="images/nafa.png" alt="Nafakhum">
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.5 Lists -->
+  <div class="topic">
+    <h2>2.5 LISTS</h2>
+    <p>Lists can be unordered, ordered, or description lists.</p>
+    <div class="example">
+      <h3>Unordered List:</h3>
+      <code>
+        &lt;ul&gt;<br>
+        &nbsp;&nbsp;&lt;li&gt;Item 1&lt;/li&gt;<br>
+        &nbsp;&nbsp;&lt;li&gt;Item 2&lt;/li&gt;<br>
+        &lt;/ul&gt;
+      </code>
+      <div class="output">
+        <ul>
+          <li>Item 1</li>
+          <li>Item 2</li>
+        </ul>
+      </div>
+
+      <h3>Ordered List:</h3>
+      <code>
+        &lt;ol&gt;<br>
+        &nbsp;&nbsp;&lt;li&gt;First&lt;/li&gt;<br>
+        &nbsp;&nbsp;&lt;li&gt;Second&lt;/li&gt;<br>
+        &lt;/ol&gt;
+      </code>
+      <div class="output">
+        <ol>
+          <li>First</li>
+          <li>Second</li>
+        </ol>
+      </div>
+
+      <h3>Description List:</h3>
+      <code>
+        &lt;dl&gt;<br>
+        &nbsp;&nbsp;&lt;dt&gt;HTML&lt;/dt&gt;<br>
+        &nbsp;&nbsp;&lt;dd&gt;HyperText Markup Language&lt;/dd&gt;<br>
+        &nbsp;&nbsp;&lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;<br>
+        &lt;/dl&gt;
+      </code>
+      <div class="output">
+        <dl>
+          <dt>HTML</dt>
+          <dd>HyperText Markup Language</dd>
+          <dd>Cascading Style Sheets</dd>
+
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.6 Tables -->
+  <div class="topic">
+    <h2>2.6 TABLES</h2>
+    <p>Tables organize data in rows and columns.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;table&gt;<br>
+        &nbsp;&nbsp;&lt;caption&gt;Student Data&lt;/caption&gt;<br>
+        &nbsp;&nbsp;&lt;tr&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Name&lt;/th&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;th&gt;Age&lt;/th&gt;<br>
+        &nbsp;&nbsp;&lt;/tr&gt;<br>
+        &nbsp;&nbsp;&lt;tr&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;John&lt;/td&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;td&gt;20&lt;/td&gt;<br>
+        &nbsp;&nbsp;&lt;/tr&gt;<br>
+        &lt;/table&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <table border="1">
+          <caption>Student Data</caption>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+          </tr>
+          <tr>
+            <td>John</td>
+            <td>20</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.7 Breaks -->
+  <div class="topic">
+    <h2>2.7 BREAKS</h2>
+    <p>Breaks are used to separate content.</p>
+    <div class="example">
+      <h3>Line Break:</h3>
+      <code>First line&lt;br&gt;Second line</code>
+      <div class="output">First line<br>Second line</div>
+
+      <h3>Thematic Break:</h3>
+      <code>&lt;hr&gt;</code>
+      <div class="output">
+        <hr>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.8 Progress Bars -->
+  <div class="topic">
+    <h2>2.8 PROGRESS BARS</h2>
+    <p>Progress indicators show completion status.</p>
+    <div class="example">
+      <h3>&lt;progress&gt;:</h3>
+      <code>&lt;progress value="70" max="100"&gt;&lt;/progress&gt;</code>
+      <div class="output"><progress value="70" max="100"></progress></div>
+
+      <h3>&lt;meter&gt;:</h3>
+      <code>&lt;meter value="0.6"&gt;60%&lt;/meter&gt;</code>
+      <div class="output"><meter value="0.6">60%</meter></div>
+    </div>
+  </div>
+
+  <!-- 2.9 Computer Code -->
+  <div class="topic">
+    <h2>2.9 COMPUTER CODE</h2>
+    <p>HTML provides tags for displaying code.</p>
+    <div class="example">
+      <h3>&lt;code&gt;:</h3>
+      <code>&lt;code&gt;alert('Hello');&lt;/code&gt;</code>
+      <div class="output"><code>alert('Hello');</code></div>
+
+      <h3>&lt;pre&gt;:</h3>
+      <code>
+        &lt;pre&gt;<br>
+        function greet() {<br>
+        &nbsp;&nbsp;console.log("Hello World");
+        
+        <!-- 2.10 IFRAMES -->
+        <div class="topic">
+  <h2>2.10 IFRAMES</h2>
+  <p>Iframes embed another webpage inside the current page.</p>
+  <div class="example">
+    <h3>Code:</h3>
+    <code>&lt;iframe src="chapter1.html" width="400" height="200"&gt;&lt;/iframe&gt;</code>
+      <h3>Output:</h3>
+      <div class="output">
+        <iframe src="chapter1.html" width="400" height="200"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.11 HTML ENTITIES -->
+  <div class="topic">
+    <h2>2.11 HTML ENTITIES</h2>
+    <p>Entities represent reserved characters or symbols.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        <p>One is &lt; then Two</p> <br>
+        <p>Twinty is &gt; then 10</p><br>
+        <p>You &amp; me are friends</p><br>
+        <p>Nou D. Truman&copy;</p>
+    </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p>One is &lt; then Two</p> <br>
+        <p>Twinty is &gt; then 10</p><br>
+        <p>You &amp; me are friends</p><br>
+        <p>Nou D. Truman&copy;</p>
+      </div>
+    </div>
+  </div>

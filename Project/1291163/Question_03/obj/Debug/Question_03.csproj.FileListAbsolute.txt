@@ -1,0 +1,7 @@
+C:\Users\Student\Desktop\1291163\1291163\Question_03\bin\Debug\Question_03.exe.config
+C:\Users\Student\Desktop\1291163\1291163\Question_03\bin\Debug\Question_03.exe
+C:\Users\Student\Desktop\1291163\1291163\Question_03\bin\Debug\Question_03.pdb
+C:\Users\Student\Desktop\1291163\1291163\Question_03\obj\Debug\Question_03.csproj.AssemblyReference.cache
+C:\Users\Student\Desktop\1291163\1291163\Question_03\obj\Debug\Question_03.csproj.CoreCompileInputs.cache
+C:\Users\Student\Desktop\1291163\1291163\Question_03\obj\Debug\Question_03.exe
+C:\Users\Student\Desktop\1291163\1291163\Question_03\obj\Debug\Question_03.pdb

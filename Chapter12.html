@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 12: CSS SELECTORS</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .demo {
+      border: 1px solid #ccc;
+      padding: 6px;
+      margin: 4px;
+    }
+
+    a {
+      margin: 0 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 12: CSS SELECTORS</h1>
+  </div>
+
+  <!-- 12.1 UNIVERSAL SELECTOR -->
+  <div class="topic">
+    <h2>12.1 Universal Selector</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;style&gt;<br>
+        * { color: blue; }<br>
+        &lt;/style&gt;<br><br>
+        &lt;p&gt;Paragraph&lt;/p&gt;<br>
+        &lt;div&gt;Div content&lt;/div&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="color:blue;">
+        <p>Paragraph</p>
+        <div>Div content</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.2 TYPE SELECTOR -->
+  <div class="topic">
+    <h2>12.2 Type Selector</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p { color: green; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="color:green;">This is a paragraph styled by type selector</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.3 ID SELECTOR -->
+  <div class="topic">
+    <h2>12.3 ID Selector</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        #special { background: yellow; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p id="special" style="background:yellow;">This paragraph has ID selector</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.4 CLASS SELECTOR -->
+  <div class="topic">
+    <h2>12.4 Class Selector</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .highlight { color: red; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p class="highlight" style="color:red;">This text is highlighted</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.5 MULTIPLE-CLASS SELECTOR -->
+  <div class="topic">
+    <h2>12.5 Multiple-Class Selector</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .big { font-size: 20px; }<br>
+        .blue { color: blue; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p class="big blue" style="font-size:20px; color:blue;">This text has multiple classes</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.6 CSS PSEUDO-CLASS (Example: :hover) -->
+  <div class="topic">
+    <h2>12.6 CSS Pseudo-class (example)</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        a:hover { color: red; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <a href="#">Hover over me</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.7 CSS PSEUDO-ELEMENT (Example: ::before) -->
+  <div class="topic">
+    <h2>12.7 CSS Pseudo-element (example)</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p::before { content: "★ "; color: gold; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="::before{content: ★ ; color: gold;}">This paragraph has ::before pseudo-element</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.8 COMBINED SELECTOR (Example: Descendant) -->
+  <div class=" topic">
+    <h2>12.8 Combined Selector (example)</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        div p { color: purple; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div>
+          <p style="color:purple;">Paragraph inside div</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.9 ATTRIBUTE SELECTOR (Example) -->
+  <div class="topic">
+    <h2>12.9 Attribute Selector (example)</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        input[type="text"] { border:2px solid green; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <input type="text" placeholder="Text input" style="border:2px solid green;">
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.10 SELECTOR GROUPING -->
+  <div class="topic">
+    <h2>12.10 Selector Grouping</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        h1, h2, p { color: brown; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="color:brown;">
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <p>Paragraph</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

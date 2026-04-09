@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 21: ADVANCED CSS</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    /* 21.1 CSS VARIABLES */
+    :root {
+      --main-color: #4caf50;
+
+      --padding-size: 12px;
+    }
+
+    .var-box {
+      background: var(--main-color);
+      padding: var(--padding-size);
+      color: white;
+
+    }
+
+    /* 21.2 CSS CALCULATION */
+    .calc-box {
+      width: calc(100% - 40px);
+      background: #2196f3;
+      color: white;
+      padding: 10px;
+      margin: 6px;
+    }
+
+    /* 21.3 CSS COUNTERS */
+    body {
+      counter-reset: section;
+    }
+
+    .counter-demo h3::before {
+      counter-increment: section;
+      content: "Section " counter(section) ": ";
+      color: #e91e63;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 21: ADVANCED CSS</h1>
+  </div>
+
+  <!-- 21.1 CSS VARIABLES -->
+  <div class="topic">
+    <h2>21.1 CSS Variables</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        :root {<br>
+        &nbsp;&nbsp;--main-color: #4caf50;<br>
+        &nbsp;&nbsp;--padding-size: 12px;<br>
+        }<br><br>
+        .var-box {<br>
+        &nbsp;&nbsp;background: var(--main-color);<br>
+        &nbsp;&nbsp;padding: var(--padding-size);<br>
+        &nbsp;&nbsp;color: white;<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="var-box">Box styled with CSS variables</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21.2 CSS CALCULATION -->
+  <div class="topic">
+    <h2>21.2 CSS Calculation</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .calc-box {<br>
+        &nbsp;&nbsp;width: calc(100% - 40px);<br>
+        &nbsp;&nbsp;background: #2196f3;<br>
+        &nbsp;&nbsp;color: white;<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="calc-box">Width calculated with calc()</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21.3 CSS COUNTERS -->
+  <div class="topic">
+    <h2>21.3 CSS Counters</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        body { counter-reset: section; }<br>
+        h3::before {<br>
+        &nbsp;&nbsp;counter-increment: section;<br>
+        &nbsp;&nbsp;content: "Section " counter(section) ": ";<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output counter-demo">
+        <h3>Introduction</h3>
+        <h3>Details</h3>
+        <h3>Conclusion</h3>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

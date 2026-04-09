@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 14: CSS BOX MODEL</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .demo {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 10px;
+    }
+
+    .border-box {
+      box-sizing: border-box;
+      width: 200px;
+      padding: 20px;
+      border: 5px solid blue;
+      background: #e3f2fd;
+    }
+
+    .content-box {
+      box-sizing: content-box;
+      width: 200px;
+      padding: 20px;
+      border: 5px solid green;
+      background: #c8e6c9;
+    }
+
+    .margin-auto {
+      width: 200px;
+      margin: auto;
+      background: #ffe0b2;
+    }
+
+    .outline-demo {
+      outline: 3px dashed red;
+      padding: 10px;
+    }
+
+    .border-style-demo {
+      border: 3px dotted purple;
+      padding: 10px;
+    }
+
+    .radius-demo {
+      border: 2px solid black;
+      border-radius: 15px;
+      padding: 10px;
+    }
+
+    .padding-demo {
+      border: 2px solid gray;
+      padding: 30px;
+    }
+
+    .wh-demo {
+      border: 2px solid teal;
+      width: 150px;
+      height: 80px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 14: CSS BOX MODEL</h1>
+  </div>
+
+  <!-- 14.1 BOX SIZING TYPES -->
+  <div class="topic">
+    <h2>14.1 Box Sizing Types</h2>
+    <p>Two main types: <strong>border-box</strong> and <strong>content-box</strong>.</p>
+  </div>
+
+  <!-- 14.1.1 Border Box -->
+  <div class="topic">
+    <h2>14.1.1 Border Box</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .border-box {<br>
+        &nbsp;&nbsp;box-sizing: border-box;<br>
+        &nbsp;&nbsp;width: 200px;<br>
+        &nbsp;&nbsp;padding: 20px;<br>
+        &nbsp;&nbsp;border: 5px solid blue;<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="border-box">Border-box sizing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.1.2 Content Box -->
+  <div class="topic">
+    <h2>14.1.2 Content Box</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .content-box {<br>
+        &nbsp;&nbsp;box-sizing: content-box;<br>
+        &nbsp;&nbsp;width: 200px;<br>
+        &nbsp;&nbsp;padding: 20px;<br>
+        &nbsp;&nbsp;border: 5px solid green;<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="content-box">Content-box sizing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.2 CSS MARGINS -->
+  <div class="topic">
+    <h2>14.2 CSS Margins</h2>
+  </div>
+
+  <!-- 14.2.1 Auto Margin -->
+  <div class="topic">
+    <h2>14.2.1 Auto Margin</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .margin-auto {<br>
+        &nbsp;&nbsp;width:200px;<br>
+        &nbsp;&nbsp;margin:auto;<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="margin-auto">Centered with auto margin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.2.2 Collapsing Margins -->
+  <div class="topic">
+    <h2>14.2.2 Collapsing Margins</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p { margin:20px; }<br>
+        h3 { margin:20px; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="margin:20px;">Paragraph with margin</p>
+        <h3 style="margin:20px;">Heading with margin</h3>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.3 CSS OUTLINE -->
+  <div class="topic">
+    <h2>14.3 CSS Outline</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .outline-demo { outline:3px dashed red; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="outline-demo">Outline around element</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.4 CSS BORDERS -->
+  <div class="topic">
+    <h2>14.4 CSS Borders</h2>
+  </div>
+
+  <!-- 14.4.1 Border Styles -->
+  <div class="topic">
+    <h2>14.4.1 Border Styles</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .border-style-demo { border:3px dotted purple; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="border-style-demo">Dotted border style</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.4.2 Border Radius -->
+  <div class="topic">
+    <h2>14.4.2 CSS Border Radius</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .radius-demo { border-radius:15px; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="radius-demo">Rounded corners</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.4.3 Border Images -->
+  <div class="topic">
+    <h2>14.4.3 CSS Border Images</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .border-img {<br>
+        &nbsp;&nbsp;border:10px solid transparent;<br>
+        &nbsp;&nbsp;border-image:url(border.png) 30 round;<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div
+          style="border:10px solid transparent; border-image:url('https://www.w3schools.com/css/border.png') 30 round;">
+          Border image demo
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.5 CSS PADDING -->
+  <div class="topic">
+    <h2>14.5 CSS Padding</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .padding-demo { padding:30px; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="padding-demo">Padding inside box</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.6 CSS WIDTH AND HEIGHT -->
+  <div class="topic">
+    <h2>14.6 CSS Width and Height</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .wh-demo { width:150px; height:80px; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="wh-demo">Fixed width & height</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 20: CSS TRANSITIONS AND ANIMATIONS</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .box {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #90caf9;
+      transition: all 1s;
+    }
+
+    .box:hover {
+      background: #f48fb1;
+      transform: scale(1.2);
+    }
+
+    .delay-box {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #a5d6a7;
+      transition: background 1s 2s;
+    }
+
+    .delay-box:hover {
+      background: #ef5350;
+    }
+
+    .timing-box {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #ffe082;
+      transition: width 2s ease-in-out;
+    }
+
+    .timing-box:hover {
+      width: 200px;
+    }
+
+    .short-box {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #ce93d8;
+      transition: all 1s ease-in;
+    }
+
+    .short-box:hover {
+      background: #ff7043;
+      width: 200px;
+    }
+
+    @keyframes two-step {
+      from {
+        background: #81d4fa;
+      }
+
+      to {
+        background: #e57373;
+      }
+    }
+
+    .anim-two {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      animation: two-step 3s infinite alternate;
+    }
+
+    @keyframes multi-step {
+      0% {
+        background: #f06292;
+      }
+
+      50% {
+        background: #ba68c8;
+      }
+
+      100% {
+        background: #4db6ac;
+      }
+    }
+
+    .anim-multi {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      animation: multi-step 4s infinite;
+    }
+
+    @keyframes delay-anim {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(100px);
+      }
+    }
+
+    .anim-delay {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #ffcc80;
+      animation: delay-anim 3s 2s forwards;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-30px);
+      }
+    }
+
+    .anim-iter {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #aed581;
+      animation: bounce 5s 5;
+    }
+
+    @keyframes slide {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(100px);
+      }
+    }
+
+    .anim-dir {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #ffab91;
+      animation: slide 2s infinite alternate;
+    }
+
+    @keyframes ease-anim {
+      from {
+        width: 120px;
+      }
+
+      to {
+        width: 200px;
+      }
+    }
+
+    .anim-timing {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      background: #b0bec5;
+      animation: ease-anim 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes shorthandKF {
+      0% {
+        background: #fbc02d;
+      }
+
+      50% {
+        background: #8bc34a;
+      }
+
+      100% {
+        background: #03a9f4;
+      }
+    }
+
+    .anim-short {
+      width: 120px;
+      height: 60px;
+      margin: 10px;
+      animation: shorthandKF 5s linear 1s infinite alternate both running;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 20: CSS TRANSITIONS AND ANIMATIONS</h1>
+  </div>
+
+  <!-- 20.1.1 Basic Transitions -->
+  <div class="topic">
+    <h2>20.1.1 Basic Transitions</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .box { transition: all 1s; }<br>
+        .box:hover { background:#f48fb1; transform:scale(1.2); }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="box">Hover me</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.1.2 Transition Delay -->
+  <div class="topic">
+    <h2>20.1.2 Transition Delay</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .delay-box { transition: background 1s 2s; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="delay-box">Hover me</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.1.3 Transition Timing Function -->
+  <div class="topic">
+    <h2>20.1.3 Transition Timing Function</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .timing-box { transition: width 2s ease-in-out; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="timing-box">Hover me</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.1.4 Shorthand Transition Property -->
+  <div class="topic">
+    <h2>20.1.4 Shorthand Transition Property</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .short-box { transition: all 1s ease-in; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="short-box">Hover me</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.2.1 Two-step Keyframes -->
+  <div class="topic">
+    <h2>20.2.1 Two-step Keyframes</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        @keyframes two-step { from { background:#81d4fa; } to { background:#e57373; } }<br>
+        .anim-two { animation: two-step 3s infinite alternate; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="anim-two">Animated</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.2.2 Multiple Keyframes -->
+  <div class="topic">
+    <h2>20.2.2 Multiple Keyframes</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        @keyframes multi-step { 0%{...} 50%{...} 100%{...} }<br>
+        .anim-multi { animation: multi-step 4s infinite; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="anim-multi">Animated</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.2.3 Animation Delay -->
+  <div class="topic">
+    <h2>20.2.3 Animation Delay</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .anim-delay { animation: delay-anim 3s 2s forwards; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="anim-delay" style="animation: delay-anim 3s 5s forwards;">Wait then move</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.2.4 Animation Iteration Count -->
+  <div class="topic">
+    <h2>20.2.4 Animation Iteration Count</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        .anim-iter { animation: bounce 2s 5; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="anim-iter">Bounce 5 times</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 20.2.5 Animation Direction -->
+  <div class="topic">
+    <h2>20.2.5 Animation direction</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        @keyframes slide { from { transform: translateX(0); } to { transform: translateX(100px); } }<br>
+        .anim-dir-normal { animation: slide 5s infinite normal; }<br>
+        .anim-dir-reverse { animation: slide 5s infinite reverse; }<br>
+        .anim-dir-alternate { animation: slide 5s infinite alternate; }<br>
+        .anim-dir-alt-rev { animation: slide 5s infinite alternate-reverse; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="display:flex; gap: 20px; flex-wrap:wrap;">
+        <div class="anim-dir-normal"
+          style="animation:slide 5s infinite normal; background: #ffecb3;width:120px;height:60px">normal</div>
+        <div class="anim-dir-reverse"
+          style="animation: slide 5s infinite reverse; width:120px;height:60px;background:#c5e1a5;">reverse</div>
+        <div class="anim-dir-alternate"
+          style="animation: slide 5s infinite alternate; width:120px;height:60px;background:#b3e5fc;">alternate</div>
+        <div class="anim-dir-alt-rev"
+          style=" animation: slide 5s infinite alternate-reverse; width:120px;height:60px;background:#d1c4e9;">
+          alt-reverse</div>
+      </div>
+    </div>
+  </div>
+  <!-- 20.2.6 Animation Timing Function -->
+  <div class="topic">
+    <h2>20.2.6 Animation timing function</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        @keyframes ease-anim { from { width:120px; } to { width:200px; } }<br>
+        .ease-linear { animation: ease-anim 3s linear infinite alternate; }<br>
+        .ease-inout { animation: ease-anim 3s ease-in-out infinite alternate; }<br>
+        .ease-cubic { animation: ease-anim 3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite alternate; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div class="ease-linear"
+          style="animation: ease-anim 3s linear infinite alternate;height:60px;background:#ffecb3;">linear</div>
+        <div class="ease-inout"
+          style=" .ease-inout { animation: ease-anim 3s ease-in-out infinite alternate; height:60px;background:#c8e6c9;">
+          ease-in-out</div>
+        <div class="ease-cubic"
+          style=" animation: ease-anim 3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite alternate; height:60px;background:#bbdefb;">
+          cubic-bezier</div>
+      </div>
+    </div>
+  </div>
+  <!-- 20.2.7 Shorthand Animation Property -->
+  <div class="topic">
+    <h2>20.2.7 Shorthand animation property</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        @keyframes shorthandKF { 0% { background:#fbc02d; } 50% { background:#8bc34a; } 100% { background:#03a9f4; } }<br>
+        /* animation: name duration timing-function delay iteration-count direction fill-mode play-state; */<br>
+        .anim-short { animation: shorthandKF 5s linear 1s infinite alternate both running; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="anim-short" style="width:120px;height:60px;">shorthand</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

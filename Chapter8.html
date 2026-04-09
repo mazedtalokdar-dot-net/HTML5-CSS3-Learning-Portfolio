@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 8: HTML ADVANCED</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .box {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      padding: 6px;
+      margin: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      background: #e0f7fa;
+      border: 1px solid #00acc1;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .inline-demo span,
+    .inline-demo a {
+      background: #ffe0b2;
+      border: 1px dashed #fb8c00;
+      margin: 2px;
+      padding: 2px 4px;
+    }
+
+    .block-demo div {
+      background: #c8e6c9;
+      border: 1px dashed #43a047;
+      margin: 4px 0;
+      padding: 6px;
+    }
+
+    .inline-block-demo .card {
+      display: inline-block;
+      width: 140px;
+      margin: 6px;
+      padding: 8px;
+      background: #e3f2fd;
+      border: 1px solid #64b5f6;
+      text-align: center;
+    }
+
+    .row {
+      border: 1px dotted #bbb;
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 8: HTML ADVANCED</h1>
+  </div>
+
+  <!-- 8.1 DATA URIS -->
+  <div class="topic">
+    <h2>8.1 DATA URIS</h2>
+    <p>Data URIs embed content directly in HTML (images, SVG, small files). Useful for demos.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;!-- Base64 PNG as image --&gt;<br>
+        &lt;img alt="Dot" width="24" height="24"<br>
+        &nbsp;&nbsp;src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34..."&gt;<br><br>
+        &lt;!-- Inline SVG as data URI --&gt;<br>
+        &lt;img alt="SVG Circle" width="64" height="64"<br>
+        &nbsp;&nbsp;src='data:image/svg+xml;utf8,&lt;svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"&gt;&lt;circle cx="32" cy="32" r="24" fill="tomato"/&gt;&lt;/svg&gt;'&gt;<br><br>
+        &lt;!-- Data URI link (text/plain) --&gt;<br>
+        &lt;a href="data:text/plain;charset=utf-8,Hello%20Data%20URI"&gt;Open inline text&lt;/a&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <img alt="Dot" width="24" height="24"
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34...">
+        <img alt="SVG Circle" width="64" height="64"
+          src='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="24" fill="tomato"/></svg>'>
+        <a href="data:text/plain;charset=utf-8,Hello%20Data%20URI">Open inline text</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8.2 BLOCK ELEMENTS -->
+  <div class="topic">
+    <h2>8.2 BLOCK ELEMENTS</h2>
+    <p>Block elements start on a new line and take full width.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;div class="block-demo"&gt;<br>
+        &nbsp;&nbsp;&lt;div&gt;Block 1 (div)&lt;/div&gt;<br>
+        &nbsp;&nbsp;&lt;p&gt;Block 2 (p)&lt;/p&gt;<br>
+        &nbsp;&nbsp;&lt;h3&gt;Block 3 (heading)&lt;/h3&gt;<br>
+        &nbsp;&nbsp;&lt;section&gt;Block 4 (section)&lt;/section&gt;<br>
+        &lt;/div&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="block-demo">
+          <div>Block 1 (div)</div>
+          <p>Block 2 (p)</p>
+          <h3>Block 3 (heading)</h3>
+          <section class="box">Block 4 (section)</section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8.3 INLINE ELEMENTS -->
+  <div class="topic">
+    <h2>8.3 INLINE ELEMENTS</h2>
+    <p>Inline elements do not start on a new line.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;p class="inline-demo"&gt;<br>
+        &nbsp;&nbsp;Text &lt;span&gt;inline span&lt;/span&gt; and &lt;a href="#"&gt;inline link&lt;/a&gt; continues...<br>
+        &lt;/p&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p class="inline-demo">
+          Text <span>inline span</span> and <a href="#">inline link</a> continues...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8.4 INLINE-BLOCK ELEMENTS -->
+  <div class="topic">
+    <h2>8.4 INLINE-BLOCK ELEMENTS</h2>
+    <p>Inline-block elements sit inline but allow width/height.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;div class="inline-block-demo"&gt;<br>
+        &nbsp;&nbsp;&lt;div class="card"&gt;Card A&lt;/div&gt;<br>
+        &nbsp;&nbsp;&lt;div class="card"&gt;Card B&lt;/div&gt;<br>
+        &nbsp;&nbsp;&lt;div class="card"&gt;Card C&lt;/div&gt;<br>
+        &lt;/div&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="inline-block-demo">
+          <div class="card">Card A</div>
+          <div class="card">Card B</div>
+          <div class="card">Card C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 11: GETTING TO KNOW CSS</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    .demo-box {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 11: GETTING TO KNOW CSS</h1>
+  </div>
+
+  <!-- 11.1 CSS SYNTAX -->
+  <div class="topic">
+    <h2>11.1 CSS Syntax</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        selector {<br>
+        &nbsp;&nbsp;property: value;<br>
+        }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="color:blue;">This text is blue (p { color: blue; })</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.2 COMMENTS IN CSS -->
+  <div class="topic">
+    <h2>11.2 Comments in CSS</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        /* This is a CSS comment */<br>
+        p { color: green; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="color:green;">This text is green</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.3 CSS UNITS -->
+  <div class="topic">
+    <h2>11.3 CSS Units</h2>
+    <p>Units define measurement for properties like width, font-size.</p>
+  </div>
+
+  <!-- 11.3.1 Absolute Lengths -->
+  <div class="topic">
+    <h2>11.3.1 Absolute Lengths</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        p { font-size: 16px; }<br>
+        div { width: 5cm; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="font-size:16px;">Font size 16px</p>
+        <div class="demo-box" style="width:5cm;">Box width 5cm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.3.2 Relative Lengths -->
+  <div class="topic">
+    <h2>11.3.2 Relative Lengths</h2>
+    <p>Relative units depend on parent or root element.</p>
+  </div>
+
+  <!-- 11.3.2.1 em -->
+  <div class="topic">
+    <h2>11.3.2.1 em</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        div { font-size: 20px; }<br>
+        p { font-size: 2em; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output" style="font-size:20px;">
+        <p style="font-size:2em;">This text is 2em (40px)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.3.2.2 rem -->
+  <div class="topic">
+    <h2>11.3.2.2 rem</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        html { font-size: 16px; }<br>
+        p { font-size: 2rem; }
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="font-size:2rem;">This text is 2rem (32px)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.4 SHORTHAND PROPERTIES -->
+  <div class="topic">
+    <h2>11.4 Shorthand Properties</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        margin: 10px 20px 30px 40px;<br>
+        border: 2px solid red;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <div class="demo-box" style="margin:10px 20px 30px 40px; border:2px solid red;">
+          Box with shorthand margin & border
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.5 WHERE DO WE PUT OUR CSS? -->
+  <div class="topic">
+    <h2>11.5 Where Do We Put Our CSS?</h2>
+    <p>CSS can be inline, internal, or external.</p>
+  </div>
+
+  <!-- 11.5.1 Inline CSS -->
+  <div class="topic">
+    <h2>11.5.1 Inline CSS</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;p style="color:red;"&gt;Inline CSS&lt;/p&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="color:red;">Inline CSS</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.5.2 Internal CSS -->
+  <div class="topic">
+    <h2>11.5.2 Internal CSS</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;style&gt;<br>
+        p { color: blue; }<br>
+        &lt;/style&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p style="color:blue;">Internal CSS applied</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.5.3 External CSS -->
+  <div class="topic">
+    <h2>11.5.3 External CSS</h2>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;link rel="stylesheet" href="style.css"&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <p class="box">External CSS linked (style.css)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11.6 USER AGENT STYLE SHEETS -->
+  <div class="topic">
+    <h2>11.6 User Agent Style Sheets</h2>
+    <p>Browsers apply default styles (user agent stylesheets). Example: &lt;h1&gt; is bold and large by default.</p>
+    <div class="example">
+      <h3>Output:</h3>
+      <div class="output">
+        <h1>Default H1 style</h1>
+        <p>Paragraph with default browser style</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

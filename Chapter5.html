@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CHAPTER 5: WEB FORMS</title>
+  <link rel="stylesheet" href="chapter1.css">
+  <style>
+    /* Internel CSS for specific polish  */
+    .output form {
+      padding: 8px;
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+    }
+
+    .output form>* {
+      margin: 6px 0;
+    }
+
+    .inline {
+      display: inline-block;
+      margin-right: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .w150 {
+      width: 150px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="chapter-header">
+    <h1>CHAPTER 5: WEB FORMS</h1>
+  </div>
+
+  <!-- 5.1 HTML FORM ELEMENTS -->
+  <div class="topic">
+    <h2>5.1 HTML FORM ELEMENTS</h2>
+    <p>Basic form building blocks: label, input, textarea, select, button, fieldset/legend, datalist.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;form&gt;<br>
+        &nbsp;&nbsp;&lt;label for="name"&gt;Name&lt;/label&gt;<br>
+        &nbsp;&nbsp;&lt;input id="name" name="name" type="text"&gt;<br><br>
+        &nbsp;&nbsp;&lt;label for="bio"&gt;Bio&lt;/label&gt;<br>
+        &nbsp;&nbsp;&lt;textarea id="bio" name="bio" rows="3"&gt;&lt;/textarea&gt;<br><br>
+        &nbsp;&nbsp;&lt;label for="country"&gt;Country&lt;/label&gt;<br>
+        &nbsp;&nbsp;&lt;select id="country" name="country"&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;Bangladesh&lt;/option&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;India&lt;/option&gt;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&lt;option&gt;Nepal&lt;/option&gt;<br>
+        &nbsp;&nbsp;&lt;/select&gt;<br><br>
+        &nbsp;&nbsp;&lt;button type="submit"&gt;Submit&lt;/button&gt;<br>
+        &lt;/form&gt;<br><br>
+        &lt;fieldset&gt;<br>
+        &nbsp;&nbsp;&lt;legend&gt;Login&lt;/legend&gt;<br>
+        &nbsp;&nbsp;&lt;label&gt;User&lt;/label&gt;&lt;input type="text"&gt;<br>
+        &nbsp;&nbsp;&lt;label&gt;Pass&lt;/label&gt;&lt;input type="password"&gt;<br>
+        &lt;/fieldset&gt;<br><br>
+        &lt;label for="city"&gt;City (with suggestions)&lt;/label&gt;<br>
+        &lt;input list="cities" id="city" name="city"&gt;<br>
+        &lt;datalist id="cities"&gt;<br>
+        &nbsp;&nbsp;&lt;option value="Sylhet"&gt;<br>
+        &nbsp;&nbsp;&lt;option value="Chattogram"&gt;<br>
+        &nbsp;&nbsp;&lt;option value="Dhaka"&gt;<br>
+        &lt;/datalist&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <form>
+          <label for="name">Name</label><br>
+          <input id="name" name="name" type="text" class="w150"><br><br>
+
+          <label for="bio">Bio</label><br>
+          <textarea id="bio" name="bio" rows="3" class="w150"></textarea><br><br>
+
+          <label for="country">Country</label><br>
+          <select id="country" name="country" class="w150">
+            <option>Bangladesh</option>
+            <option>India</option>
+            <option>Nepal</option>
+          </select><br><br>
+
+          <button type="submit">Submit</button>
+        </form>
+        <br>
+        <fieldset>
+          <legend>Login</legend>
+          <label>User</label> <input type="text" class="w150"><br>
+          <label>Pass</label> <input type="password" class="w150">
+        </fieldset>
+        <br>
+        <label for="city">City (with suggestions)</label><br>
+        <input list="cities" id="city" name="city" class="w150">
+        <datalist id="cities">
+          <option value="Sylhet">
+          <option value="Chattogram">
+          <option value="Dhaka">
+        </datalist>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.2 HTML INPUT TYPES -->
+  <div class="topic">
+    <h2>5.2 HTML INPUT TYPES</h2>
+    <p>Different input types provide specialized UI and validation behavior.</p>
+    <div class="example">
+      <h3>Code (Grouped):</h3>
+      <code>
+        &lt;!-- 5.2.1 Buttons --&gt;<br>
+        &lt;input type="button" value="Click"&gt;<br>
+        &lt;input type="submit" value="Submit"&gt;<br>
+        &lt;input type="reset" value="Reset"&gt;<br>
+        &lt;input type="image" src="icon/submit.png" alt="Submit"&gt;<br><br>
+
+        &lt;!-- 5.2.2 Texts --&gt;<br>
+        &lt;input type="text" placeholder="Username"&gt;<br>
+        &lt;input type="password" placeholder="Password"&gt;<br>
+        &lt;input type="email" placeholder="you@example.com"&gt;<br>
+        &lt;input type="url" placeholder="https://example.com"&gt;<br>
+        &lt;input type="hidden" value="secret"&gt;<br><br>
+
+        &lt;!-- 5.2.3 Numbers --&gt;<br>
+        &lt;input type="number" min="0" max="10"&gt;<br>
+        &lt;input type="range" min="0" max="100" value="50"&gt;<br><br>
+
+        &lt;!-- 5.2.4 Options --&gt;<br>
+        &lt;label&gt;&lt;input type="checkbox"&gt; Travelilng New Places &lt;/label&gt;<br>
+        &lt;label&gt;&lt;input type="checkbox"&gt; Reading Books &lt;/label&gt;<br>
+        &lt;label&gt;&lt;input type="radio" name="g"&gt; A&lt;/label&gt;<br>
+        &lt;label&gt;&lt;input type="radio" name="g"&gt; B&lt;/label&gt;<br><br>
+
+        &lt;!-- 5.2.5 Files --&gt;<br>
+        &lt;input type="file"&gt;<br><br>
+
+        &lt;!-- 5.2.6 Date and Time --&gt;<br>
+        &lt;input type="date"&gt;<br>
+        &lt;input type="time"&gt;<br>
+        &lt;input type="datetime-local"&gt;<br><br>
+
+        &lt;!-- 5.2.7 Colors --&gt;<br>
+        &lt;input type="color"&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output grid-2">
+        <div>
+          <strong>Buttons</strong><br>
+          <input type="button" value="Click" class="inline">
+          <input type="submit" value="Submit" class="inline">
+          <input type="reset" value="Reset" class="inline">
+          <input type="image" src="icon/submit.png" alt="Submit" class="inline"><br>
+          <span class="note">image type submits form when clicked</span>
+        </div>
+        <div>
+          <strong>Texts</strong><br>
+          <input type="text" placeholder="Username"><br>
+          <input type="password" placeholder="Password"><br>
+          <input type="email" placeholder="you@example.com"><br>
+          <input type="url" placeholder="https://example.com"><br>
+          <input type="hidden" value="secret"><br>
+          <span class="note">hidden is not visible</span>
+        </div>
+        <div>
+          <strong>Numbers</strong><br>
+          <input type="number" min="0" max="10" class="w150"><br>
+          <input type="range" min="0" max="100" value="50" class="w150">
+        </div>
+        <div>
+          <strong>Options</strong><br>
+          <label class="inline"><input type="checkbox"> Travelilng New Places</label><br>
+          <label class="inline"><input type="checkbox"> Reading Books </label><br>
+          <label class="inline"><input type="radio" name="g"> A</label>
+          <label class="inline"><input type="radio" name="g"> B</label>
+        </div>
+        <div>
+          <strong>Files</strong><br>
+          <input type="file">
+        </div>
+        <div>
+          <strong>Date &amp; Time</strong><br>
+          <input type="date"><br>
+          <input type="time"><br>
+          <input type="datetime-local">
+        </div>
+        <div>
+          <strong>Colors</strong><br>
+          <input type="color" value="#ff9900">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.3 HTML INPUT ATTRIBUTES -->
+  <div class="topic">
+    <h2>5.3 HTML INPUT ATTRIBUTES</h2>
+    <p>Common attributes to control behavior, appearance, and validation.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;input name="username" placeholder="Your name"&gt;<br>
+        &lt;input value="Prefilled"&gt;<br>
+        &lt;input placeholder="Readonly" readonly&gt;<br>
+        &lt;input placeholder="Disabled" disabled&gt;<br>
+        &lt;input type="text" size="30" placeholder="Wider field"&gt;<br>
+        &lt;input type="email" multiple placeholder="Multiple emails"&gt;<br>
+        &lt;input type="number" step="0.5" placeholder="Step 0.5"&gt;<br>
+        &lt;input type="image" src="icon/power Button.jpg" width="80" height="40" alt="Img Btn"&gt;<br>
+        &lt;input type="text" autofocus placeholder="Autofocus"&gt;<br>
+        &lt;input type="email" autocomplete="on" placeholder="Email autocomplete"&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output grid-3">
+        <div><input name="username" placeholder="Your name"></div>
+        <div><input value="Prefilled"></div>
+        <div><input placeholder="Readonly" readonly></div>
+        <div><input placeholder="Disabled" disabled></div>
+        <div><input type="text" size="30" placeholder="Wider field"></div>
+        <div><input type="email" multiple placeholder="Multiple emails"></div>
+        <div><input type="number" step="0.5" placeholder="Step 0.5"></div>
+        <div><input type="image" src="icon/power Button.jpg" width="80" height="40" alt="Img Btn"></div>
+        <div><input type="text" autofocus placeholder="Autofocus"></div>
+        <div><input type="email" autocomplete="on" placeholder="Email autocomplete"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.4 FORM VALIDATION -->
+  <div class="topic">
+    <h2>5.4 FORM VALIDATION</h2>
+    <p>HTML provides built-in validation with attributes like minlength, maxlength, min, max, required, and pattern.</p>
+    <div class="example">
+      <h3>Code:</h3>
+      <code>
+        &lt;form&gt;<br>
+        &nbsp;&nbsp;&lt;input type="text" placeholder="Minlength 3" minlength="3" required&gt;<br>
+        &nbsp;&nbsp;&lt;input type="text" placeholder="Maxlength 8" maxlength="8"&gt;<br>
+        &nbsp;&nbsp;&lt;input type="number" placeholder="0-10" min="0" max="10" required&gt;<br>
+        &nbsp;&nbsp;&lt;input type="text" placeholder="Pattern: 3 digits" pattern="\d{3}"&gt;<br>
+        &nbsp;&nbsp;&lt;button type="submit"&gt;Submit&lt;/button&gt;<br>
+        &lt;/form&gt;<br><br>
+        &lt;style&gt;<br>
+        input:invalid { border-color: #e53935; background: #ffebee; }<br>
+        input:valid { border-color: #43a047; }<br>
+        &lt;/style&gt;
+      </code>
+      <h3>Output:</h3>
+      <div class="output">
+        <form>
+          <input type="text" placeholder="Minlength 3" minlength="3" required class="w150">
+          <br>
+          <input type="text" placeholder="Maxlength 8" maxlength="8" class="w150">
+          <br>
+          <input type="number" placeholder="0-10" min="0" max="10" required class="w150">
+          <br>
+          <input type="text" placeholder="Pattern: 3 digits" pattern="\d{3}" class="w150">
+          <br>
+          <button type="submit">Submit</button>
+        </form>
+        <style>
+          input:invalid {
+            border-color: #e53935;
+            background: #ffebee;
+          }
+
+          input:valid {
+            border-color: #43a047;
+          }
+        </style>
+        <p class="note">Try typing values to see invalid/valid styles.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
